@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trịnh Duy Duy | Profile</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --neon-blue: #00f3ff; --neon-purple: #bc13fe; --bg-dark: #050511; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto Mono', monospace; background-color: var(--bg-dark); color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; perspective: 1000px; }
+        #matrix-bg { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.4; }
+        .tilt-card-wrap { transform-style: preserve-3d; transform: perspective(1000px); }
+        .card { width: 100%; max-width: 400px; background: linear-gradient(145deg, rgba(20, 20, 35, 0.8), rgba(10, 10, 20, 0.9)); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 2px solid transparent; background-clip: padding-box, border-box; background-origin: padding-box, border-box; background-image: linear-gradient(to bottom right, rgba(20,20,35,0.9), rgba(10,10,20,0.9)), linear-gradient(to bottom right, var(--neon-blue), var(--neon-purple)); border-radius: 30px; padding: 45px 25px; text-align: center; box-shadow: 0 0 30px rgba(0, 243, 255, 0.2), 0 20px 50px rgba(0,0,0,0.7); position: relative; transition: transform 0.1s ease; transform-style: preserve-3d; }
+        .card > * { transform: translateZ(20px); }
+        /* Avatar Box - Chỉnh sửa để ảnh hiển thị trọn vẹn */
+        .avatar-box { transform: translateZ(40px); position: relative; width: 140px; height: 140px; margin: 0 auto 25px; border-radius: 50%; padding: 5px; background: linear-gradient(rgb(0, 243, 255), rgb(188, 19, 254), rgb(0, 243, 255)); animation: rotate-border 4s linear infinite; }
+        @keyframes rotate-border { 100% { transform: rotate(360deg) translateZ(40px); } }
+        .avatar { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid #000; position: relative; z-index: 2; }
+        .avatar-box::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(transparent, var(--neon-blue), transparent); opacity: 0.5; z-index: 3; animation: scan 3s ease-in-out infinite; }
+        @keyframes scan { 0% { top: -100%; } 100% { top: 100%; } }
+        .glitch-name { font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 800; text-transform: uppercase; color: #fff; text-shadow: 0 0 10px var(--neon-blue); margin-bottom: 10px; transform: translateZ(30px); }
+        .typing-wrapper { font-size: 13px; color: var(--neon-blue); margin-bottom: 25px; height: 20px; font-weight: 500; }
+        .links { display: flex; flex-direction: column; gap: 18px; }
+        .btn { position: relative; display: flex; align-items: center; justify-content: center; padding: 18px 24px; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; text-decoration: none; color: #fff; font-weight: 700; font-family: 'Orbitron', sans-serif; overflow: hidden; transition: 0.4s; box-shadow: inset 0 0 0 0 var(--neon-blue); letter-spacing: 1px; }
+        .btn i { font-size: 22px; margin-right: 15px; z-index: 2; transition: 0.4s; }
+        .btn span { z-index: 2; }
+        /* Màu Brand */
+        .fa-facebook { color: #1877f2; } 
+        .fa-tiktok { color: #fe2c55; } 
+        .fa-instagram { color: #E1306C; } 
+        .fa-credit-card { color: #2ecc71; }
+        
+        .btn:hover { box-shadow: inset 0 0 30px 0 var(--neon-blue), 0 0 20px var(--neon-blue); border-color: var(--neon-blue); text-shadow: 0 0 5px #fff; transform: translateY(-2px) scale(1.02); }
+        .btn:hover i { color: #fff; text-shadow: 0 0 10px #fff; }
+        .btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.4), transparent); transition: 0.6s; z-index: 1; }
+        .btn:hover::before { left: 100%; }
+        .btn-bank:hover { box-shadow: inset 0 0 30px 0 var(--neon-purple), 0 0 20px var(--neon-purple); border-color: var(--neon-purple); }
+        #toast { visibility: hidden; min-width: 280px; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); color: #fff; text-align: center; border-radius: 50px; padding: 16px; position: fixed; z-index: 100; left: 50%; bottom: 40px; transform: translateX(-50%); font-size: 14px; border: 2px solid var(--neon-purple); box-shadow: 0 0 20px var(--neon-purple); font-family: 'Orbitron', sans-serif; }
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 40px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 40px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+        .footer { margin-top: 40px; font-size: 11px; opacity: 0.6; }
+        .footer i { color: red; animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+    </style>
+</head>
+<body>
+    <canvas id="matrix-bg"></canvas>
+
+    <div class="tilt-card-wrap" id="tiltBlock">
+        <div class="card">
+            <div class="avatar-box">
+                <img src="https://scontent.fhan14-1.fna.fbcdn.net/v/t1.15752-9/619695115_1921446911915368_5947946708398372148_n.jpg?stp=dst-jpg_s640x640_tt6&_nc_cat=107&ccb=1-7&_nc_sid=0024fc&_nc_eui2=AeFmFUflGtw_EQzDdIYlSF0swYFF2PxUoc3BgUXY_FShzVLGo6bDun5YNHTzvqJtrcsbJJ9-wOMHCmWRqJXJgt2s&_nc_ohc=m81EqvB8GecQ7kNvwEXUe8F&_nc_oc=AdlqU-cIJmyu7a-hXuohazZrOC3PfsOh9ZH7-8Fzha7jnpNI0iH_8TcdAtY6oxYrK0E&_nc_zt=23&_nc_ht=scontent.fhan14-1.fna&oh=03_Q7cD4gHpAKAn8M-Oui2oHQx1mi6fYXA2UsrVi0tQBI8OksTdCQ&oe=69A39BB9" alt="Trịnh Duy Duy" class="avatar">
+            </div>
+
+            <h1 class="glitch-name">Trịnh Duy Duy</h1>
+            
+            <div class="typing-wrapper">
+                > <span id="typewriter"></span><span style="animation: blink 0.8s infinite">_</span>
+            </div>
+
+            <div class="links">
+                <a href="https://www.facebook.com/share/16z7ep43fd/?mibextid=wwXIfr" target="_blank" class="btn">
+                    <i class="fab fa-facebook"></i>
+                    <span>FACEBOOK</span>
+                </a>
+
+                <a href="https://www.tiktok.com/@dyduy0270" target="_blank" class="btn">
+                    <i class="fab fa-tiktok"></i>
+                    <span>TIKTOK CHANNEL</span>
+                </a>
+
+                <a href="https://www.instagram.com/dduy.0207" target="_blank" class="btn">
+                    <i class="fab fa-instagram"></i>
+                    <span>INSTAGRAM</span>
+                </a>
+
+                <div class="btn btn-bank" onclick="copyBanking('0326413212', 'MB BANK - Trịnh Duy Duy')">
+                    <i class="fas fa-credit-card" style="color: var(--neon-purple);"></i>
+                    <span>BANKING / DONATE</span>
+                </div>
+            </div>
+
+            <div class="footer">
+                FPT Polytechnic Student <br> Made with <i class="fas fa-heart"></i> by Duy
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"><i class="fas fa-check-circle"></i> ACCESS GRANTED. COPIED!</div>
+
+    <script>
+        // Matrix Effect
+        const canvas = document.getElementById('matrix-bg'), ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), fontSize = 14, drops = Array(Math.floor(canvas.width/fontSize)).fill(1);
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(5, 5, 17, 0.05)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00f3ff'; ctx.font = fontSize + 'px monospace';
+            for(let i = 0; i < drops.length; i++) {
+                ctx.fillText(chars[Math.floor(Math.random()*chars.length)], i*fontSize, drops[i]*fontSize);
+                if(drops[i]*fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 30);
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+        // 3D Tilt
+        const card = document.querySelector('.card');
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 20, yAxis = (window.innerHeight / 2 - e.pageY) / 20;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+        document.addEventListener('mouseleave', () => { card.style.transform = `rotateY(0deg) rotateX(0deg)`; });
+
+        // Typing Effect
+        const texts = ["SYSTEM: FPT POLY STUDENT", "SKILLS: C++ / SQL SERVER", "STATUS: ONLINE"];
+        let count = 0, index = 0;
+        (function type() {
+            if (count === texts.length) count = 0;
+            let currentText = texts[count], letter = currentText.slice(0, ++index);
+            document.getElementById('typewriter').textContent = letter;
+            if (letter.length === currentText.length) { count++; index = 0; setTimeout(type, 2000); } else { setTimeout(type, 80); }
+        })();
+
+        // Copy Banking
+        function copyBanking(stk, bankName) {
+            // Kiểm tra nếu chạy trên file local (máy tính)
+            if (!navigator.clipboard && window.location.protocol === 'file:') {
+                alert(`Web đang chạy offline trên máy tính.\nSố TK: ${stk} (${bankName})\nHãy up lên GitHub để dùng tính năng tự động copy!`);
+                return;
+            }
+            // Chạy online (GitHub)
+            navigator.clipboard.writeText(stk).then(() => {
+                var toast = document.getElementById("toast");
+                toast.innerHTML = `<i class="fas fa-terminal"></i> COPIED: ${stk} <br> [${bankName}]`;
+                toast.className = "show";
+                setTimeout(()=> toast.className = toast.className.replace("show", ""), 3000);
+            }).catch(err => {
+                // Fallback nếu lỗi
+                prompt("Hãy nhấn Ctrl+C để copy:", stk);
+            });
+        }
+    </script>
+</body>
+</html>
